@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+ android:background="#F4F6F5" android:fitsSystemWindows="true">
+ <LinearLayout android:id="@+id/head" android:layout_width="match_parent" android:layout_height="wrap_content"
+ android:orientation="vertical" android:padding="16dp"/>
+ <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp"
+ android:layout_weight="1" android:divider="@android:color/transparent" android:dividerHeight="6dp"
+ android:paddingHorizontal="14dp" android:paddingBottom="10dp" android:clipToPadding="false"/>
+ <LinearLayout android:id="@+id/nav" android:layout_width="match_parent" android:layout_height="wrap_content"
+ android:background="#FFFFFF" android:padding="8dp" android:gravity="center"/>
+</LinearLayout>
