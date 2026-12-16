@@ -17,4 +17,12 @@ public class PersonTest {
     @Test(expected=IllegalArgumentException.class) public void invalidEmail(){new Person(2,p.name,p.dep,p.job,p.phone,"broken");}
     @Test(expected=IllegalArgumentException.class) public void invalidNumber(){new Person(2,p.name,p.dep,p.job,"123",p.email);}
     @Test(expected=IllegalArgumentException.class) public void blank(){new Person(2,"  ",p.dep,p.job,p.phone,p.email);}
+
+    @Test public void extension(){assertTrue(p.matches("301","",false,false));}
+    @Test public void email(){assertTrue(p.matches("TEST@EXAMPLE","",false,false));}
+    @Test public void initials(){
+        Person q=new Person(2,"  Котов   Иван ",p.dep,p.job,p.phone,p.email);
+        assertEquals("КИ",q.initials);
+    }
+    @Test public void partialMatch(){assertFalse(p.matches("Петр склад","",false,false));}
 }
