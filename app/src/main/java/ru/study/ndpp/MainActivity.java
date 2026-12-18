@@ -68,9 +68,10 @@ public class MainActivity extends Activity {
         list=findViewById(R.id.list);
         LinearLayout brand=box(true);
         ImageView logo=new ImageView(this);
-        logo.setImageResource(R.drawable.logo);
-        brand.addView(logo,dp(28),dp(28));
-        expand(brand,label("  НИССА",17,GREEN,true));
+        logo.setImageResource(R.drawable.nissa);
+        logo.setContentDescription("Оптовый центр НИССА");
+        brand.addView(logo,dp(132),dp(51));
+        brand.addView(new View(this),new LinearLayout.LayoutParams(0,0,1f));
         brand.addView(action("О проекте",this::about));
         head.addView(brand);
         title=label("Сотрудники",28,INK,true);

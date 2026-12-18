@@ -1,4 +1,6 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="44dp" android:height="44dp" android:viewportWidth="44" android:viewportHeight="44">
-<path android:fillColor="#17483F" android:pathData="M0,0h44v44h-44z"/>
-<path android:fillColor="#DBF5AC" android:pathData="M11,10h6v9h10v-9h6v24h-6v-9h-10v9h-6z"/>
-</vector>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@android:color/white"/>
+    <foreground>
+        <inset android:drawable="@drawable/nissa" android:insetLeft="19%" android:insetRight="19%" android:insetTop="38.15%" android:insetBottom="38.15%"/>
+    </foreground>
+</adaptive-icon>
