@@ -102,6 +102,7 @@ public class MainActivity extends Activity {
         LinearLayout bar=box(true);
         filter=action("",this::departments);
         filter.setBackground(bg(PALE,14));
+        filter.setMaxWidth(getResources().getDisplayMetrics().widthPixels-dp(152));
         bar.addView(filter);
         count=label("",14,MUTED,false);
         count.setGravity(Gravity.END);
@@ -215,8 +216,6 @@ public class MainActivity extends Activity {
         col.addView(label(p.name,22,INK,true));
         col.addView(label(p.job,16,MUTED,false));
         space(col,18);
-        col.addView(label("Кабинет "+p.room+"    ·    Внутренний "+p.extension,15,INK,false));
-        space(col,16);
         contact(col,"Телефон",p.phone);
         contact(col,"Электронная почта",p.email);
         space(col,14);
@@ -229,7 +228,6 @@ public class MainActivity extends Activity {
             dir.toggle(p.id);refresh();
             dialog.dismiss();
         }));
-        col.addView(label("Демонстрационные контакты",13,MUTED,false));
         ScrollView scroll=new ScrollView(this);
         scroll.addView(col);
         dialog=new AlertDialog.Builder(this).setView(scroll).setPositiveButton("Закрыть",null).show();
@@ -237,7 +235,8 @@ public class MainActivity extends Activity {
     void contact(LinearLayout col,String title,String value){
         col.addView(label(title,13,MUTED,false));
         LinearLayout line=box(true);
-        TextView text=label(value,16,INK,false);
+        String displayed=value.replaceFirst("^\\+7(\\d{3})(\\d{3})(\\d{2})(\\d{2})$", "+7 ($1) $2-$3-$4");
+        TextView text=label(displayed,16,INK,false);
         text.setTextIsSelectable(true);
         expand(line,text);
         TextView copy=action("Копия",()->{
@@ -257,7 +256,7 @@ public class MainActivity extends Activity {
         }
     }
     void about(){
-        new AlertDialog.Builder(this).setTitle("НИССА · 1.1")
+        new AlertDialog.Builder(this).setTitle("НИССА · 1.2")
             .setMessage("Справочник сотрудников\nУчебный проект ПМ.01 · NDPP\n\nДанные вымышлены. Справочник доступен без интернета. Для копирования удерживайте номер или адрес в карточке.")
             .setPositiveButton("Понятно",null).show();
     }

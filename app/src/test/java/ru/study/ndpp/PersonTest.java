@@ -4,12 +4,12 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class PersonTest {
-    Person p = new Person(1,"Семёнов Пётр Максимович","ИТ-отдел","Инженер","+12025550110","test@example.org");
+    Person p = new Person(1,"Семёнов Пётр Максимович","IT","Инженер","+79005550110","semenov@mail.ru");
     @Test public void all(){ assertTrue(p.matches("","",false,false)); }
     @Test public void surname(){ assertTrue(p.matches("семен","",false,false)); }
     @Test public void multi(){ assertTrue(p.matches(" ПЕТР   семёН ","",false,false)); }
     @Test public void role(){ assertTrue(p.matches("инжен","",false,false)); }
-    @Test public void department(){ assertTrue(p.matches("ит-от","ИТ-отдел",false,false)); }
+    @Test public void department(){ assertTrue(p.matches("ит","IT",false,false)); }
     @Test public void otherDepartment(){ assertFalse(p.matches("","Склад",false,true)); }
     @Test public void noResults(){ assertFalse(p.matches("бухгалтер","",false,true)); }
     @Test public void marked(){ assertTrue(p.matches("петр","",true,true)); }
@@ -18,8 +18,8 @@ public class PersonTest {
     @Test(expected=IllegalArgumentException.class) public void invalidNumber(){new Person(2,p.name,p.dep,p.job,"123",p.email);}
     @Test(expected=IllegalArgumentException.class) public void blank(){new Person(2,"  ",p.dep,p.job,p.phone,p.email);}
 
-    @Test public void extension(){assertTrue(p.matches("301","",false,false));}
-    @Test public void email(){assertTrue(p.matches("TEST@EXAMPLE","",false,false));}
+    @Test public void phone(){assertTrue(p.matches("7900555","",false,false));}
+    @Test public void email(){assertTrue(p.matches("SEMENOV@MAIL","",false,false));}
     @Test public void initials(){
         Person q=new Person(2,"  Котов   Иван ",p.dep,p.job,p.phone,p.email);
         assertEquals("КИ",q.initials);

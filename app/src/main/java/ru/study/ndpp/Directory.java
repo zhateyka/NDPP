@@ -8,6 +8,7 @@ import java.util.*;
 import java.io.*;
 
 final class Directory {
+    private static final int DATA_VERSION = 2;
     final List<Person> people = new ArrayList<>();
     final Set<Integer> stars = new HashSet<>();
     final SQLiteDatabase db;
@@ -17,7 +18,7 @@ final class Directory {
         db = context.openOrCreateDatabase("directory.db", 0, null);
         db.execSQL("CREATE TABLE IF NOT EXISTS people(id INTEGER PRIMARY KEY,name TEXT,dep TEXT,job TEXT,phone TEXT,email TEXT)");
         db.execSQL("CREATE TABLE IF NOT EXISTS stars(id INTEGER PRIMARY KEY)");
-        if (db.getVersion() < 1) {
+        if (db.getVersion() < DATA_VERSION) {
             try { load(context); }
             catch (Exception ex) { stale = true; }
         }
@@ -50,7 +51,7 @@ final class Directory {
                         new Object[]{p.id,p.name,p.dep,p.job,p.phone,p.email});
             }
             db.execSQL("DELETE FROM stars WHERE id NOT IN (SELECT id FROM people)");
-            db.setVersion(1);
+            db.setVersion(DATA_VERSION);
             db.setTransactionSuccessful();
         } finally { db.endTransaction(); }
     }
