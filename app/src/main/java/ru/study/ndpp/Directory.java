@@ -8,7 +8,7 @@ import java.util.*;
 import java.io.*;
 
 final class Directory {
-    private static final int DATA_VERSION = 2;
+    private static final int DATA_VERSION = 3;
     final List<Person> people = new ArrayList<>();
     final Set<Integer> stars = new HashSet<>();
     final SQLiteDatabase db;

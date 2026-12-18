@@ -21,7 +21,7 @@ final class Person {
             throw new IllegalArgumentException("Проверьте запись " + id);
         String[] parts = this.name.split(" ");
         initials = parts[0].substring(0,1) + (parts.length > 1 ? parts[1].substring(0,1) : "");
-        index = norm((dep.equals("IT") ? "ит " : "") + name + " " + dep + " " + job + " " + email + " " + phone);
+        index = norm((dep.equals("IT-отдел") ? "ит " : "") + name + " " + dep + " " + job + " " + email + " " + phone);
     }
 
     private static String norm(String text) {

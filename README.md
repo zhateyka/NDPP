@@ -14,7 +14,7 @@
 
 | Список | Карточка | Отбор по отделу |
 |---|---|---|
-| ![Список](docs/screens/v12/main.png) | ![Карточка](docs/screens/v12/card.png) | ![IT](docs/screens/v12/it.png) |
+| ![Список](docs/screens/v12/main.png) | ![Карточка](docs/screens/v12/card.png) | ![IT-отдел](docs/screens/v12/it.png) |
 
 ## Сборка
 
