@@ -21,18 +21,26 @@ final class Person {
             throw new IllegalArgumentException("Проверьте запись " + id);
         String[] parts = this.name.split(" ");
         initials = parts[0].substring(0,1) + (parts.length > 1 ? parts[1].substring(0,1) : "");
-        index = norm((dep.equals("IT-отдел") ? "ит " : "") + name + " " + dep + " " + job + " " + email + " " + phone);
+        index = norm(name + " " + dep + " " + job + " " + email + " " + phone);
     }
 
     private static String norm(String text) {
-        return text.trim().toLowerCase(Locale.ROOT).replace('ё','е').replace("ит-отдел", "it");
+        return text.trim().toLowerCase(Locale.ROOT).replace('ё','е').replace('‑', '-').replace('–', '-');
+    }
+
+    private static boolean isItDepartmentTerm(String word) {
+        return word.equals("it") || word.equals("ит")
+                || word.equals("it-отдел") || word.equals("ит-отдел");
     }
 
     boolean matches(String q, String department, boolean starredOnly, boolean starred) {
         if (starredOnly && !starred) return false;
         if (!department.isEmpty() && !department.equals(dep)) return false;
-        for (String word : norm(q).split("\\s+"))
-            if (!index.contains(word)) return false;
+        for (String word : norm(q).split("\\s+")) {
+            if (isItDepartmentTerm(word)) {
+                if (!dep.equalsIgnoreCase("IT-отдел")) return false;
+            } else if (!index.contains(word)) return false;
+        }
         return true;
     }
 }

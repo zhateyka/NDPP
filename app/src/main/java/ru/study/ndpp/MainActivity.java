@@ -257,7 +257,7 @@ public class MainActivity extends Activity {
         }
     }
     void about(){
-        new AlertDialog.Builder(this).setTitle("НИССА · 1.2")
+        new AlertDialog.Builder(this).setTitle("НИССА · 1.2.1")
             .setMessage("Справочник сотрудников\nУчебный проект ПМ.01 · NDPP\n\nДанные вымышлены. Справочник доступен без интернета. Для копирования удерживайте номер или адрес в карточке.")
             .setPositiveButton("Понятно",null).show();
     }

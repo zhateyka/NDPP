@@ -6,8 +6,8 @@ android {
         applicationId 'ru.study.ndpp'
         minSdk 26
         targetSdk 37
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.2.1'
     }
 }
 dependencies { testImplementation 'junit:junit:4.13.2' }
