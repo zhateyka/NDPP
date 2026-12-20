@@ -20,7 +20,9 @@ public class MainActivity extends Activity {
     TextView count, filter, all, fav, title, reset;
     ListView list;
     String department="";
-    boolean only;
+    boolean only, admin;
+    TextView add, status, warning;
+    AdminPanel panel;
     final ArrayList<Person> visible=new ArrayList<>();
 
     int dp(int v) { return Math.round(v*getResources().getDisplayMetrics().density); }
@@ -72,10 +74,24 @@ public class MainActivity extends Activity {
         logo.setContentDescription("Оптовый центр НИССА");
         brand.addView(logo,dp(132),dp(51));
         brand.addView(new View(this),new LinearLayout.LayoutParams(0,0,1f));
-        brand.addView(action("О проекте",this::about));
+        panel=new AdminPanel(this);
+        status=label("Администратор",13,GREEN,true);
+        status.setBackground(bg(PALE,12));
+        status.setPadding(dp(9),dp(6),dp(9),dp(6));
+        brand.addView(status);
+        TextView menu=action("⋮",panel::menu);
+        menu.setTextSize(25);
+        menu.setContentDescription("Меню справочника");
+        brand.addView(menu,dp(48),dp(48));
         head.addView(brand);
         title=label("Сотрудники",28,INK,true);
-        head.addView(title);
+        LinearLayout heading=box(true);
+        expand(heading,title);
+        add=action("＋ Добавить",()->panel.edit(null));
+        add.setTextColor(Color.WHITE);
+        add.setBackground(bg(GREEN,14));
+        heading.addView(add);
+        head.addView(heading);
         space(head,14);
         LinearLayout search=box(true);
         search.setBackground(bg(Color.WHITE,14));
@@ -103,13 +119,14 @@ public class MainActivity extends Activity {
         LinearLayout bar=box(true);
         filter=action("",this::departments);
         filter.setBackground(bg(PALE,14));
-        filter.setMaxWidth(getResources().getDisplayMetrics().widthPixels-dp(152));
+        filter.setMaxWidth(getResources().getDisplayMetrics().widthPixels-dp(188));
         bar.addView(filter);
         count=label("",14,MUTED,false);
         count.setGravity(Gravity.END);
         expand(bar,count);
         head.addView(bar);
-        if(dir.stale) head.addView(label("Не удалось обновить справочник",14,INK,false));
+        warning=label("Не удалось обновить справочник",14,INK,false);
+        head.addView(warning);
         all=action("Все сотрудники",()->{only=false;refresh();list.setSelection(0);});
         fav=action("★  Избранное",()->{only=true;refresh();list.setSelection(0);});
         expand(nav,all);
@@ -151,6 +168,9 @@ public class MainActivity extends Activity {
         query.setText("");
     }
     void refresh(){
+        status.setVisibility(admin?View.VISIBLE:View.GONE);
+        add.setVisibility(admin?View.VISIBLE:View.GONE);
+        warning.setVisibility(dir.stale?View.VISIBLE:View.GONE);
         title.setText(only?"Избранное":"Сотрудники");
         reset.setVisibility(query.length()==0?View.GONE:View.VISIBLE);
         fav.setText("★  Избранное"+(dir.stars.isEmpty()?"":"  "+dir.stars.size()));
@@ -161,14 +181,14 @@ public class MainActivity extends Activity {
         all.setTextColor(only?GREEN:Color.WHITE);
         fav.setBackground(bg(only?GREEN:Color.WHITE,14));
         fav.setTextColor(only?Color.WHITE:GREEN);
-        count.setText("Найдено: "+visible.size());
+        count.setText("Показано: "+visible.size()+" из "+dir.people.size());
         filter.setText((department.isEmpty()?"Все отделы":department)+"  ▾");
         ((BaseAdapter)list.getAdapter()).notifyDataSetChanged();
     }
     void departments(){
         hideKeyboard();
         Set<String> names=new TreeSet<>();
-        for(Person p:dir.people) names.add(p.dep);
+        names.addAll(dir.departments);
         List<String> options=new ArrayList<>(names);
         options.add(0,"Все отделы");
         new AlertDialog.Builder(this).setTitle("Подразделение")
@@ -229,6 +249,14 @@ public class MainActivity extends Activity {
             dir.toggle(p.id);refresh();
             dialog.dismiss();
         }));
+        if(admin){
+            LinearLayout manage=box(true);
+            expand(manage,action("Изменить",()->{dialog.dismiss();panel.edit(p);}));
+            TextView delete=action("Удалить",()->{dialog.dismiss();panel.delete(p);});
+            delete.setTextColor(0xffa32b25);
+            expand(manage,delete);
+            col.addView(manage);
+        }
         ScrollView scroll=new ScrollView(this);
         scroll.addView(col);
         dialog=new AlertDialog.Builder(this).setView(scroll).setPositiveButton("Закрыть",null).show();
@@ -257,8 +285,8 @@ public class MainActivity extends Activity {
         }
     }
     void about(){
-        new AlertDialog.Builder(this).setTitle("НИССА · 1.2.1")
-            .setMessage("Справочник сотрудников\nУчебный проект ПМ.01 · NDPP\n\nДанные вымышлены. Справочник доступен без интернета. Для копирования удерживайте номер или адрес в карточке.")
+        new AlertDialog.Builder(this).setTitle("НИССА · 1.3.0")
+            .setMessage("Справочник сотрудников\nУчебный проект ПМ.01 · NDPP\n\nДанные вымышлены. Справочник доступен без интернета. Изменения хранятся на этом устройстве. Режим администратора доступен без пароля.")
             .setPositiveButton("Понятно",null).show();
     }
     @Override protected void onSaveInstanceState(Bundle b){

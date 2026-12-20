@@ -38,7 +38,9 @@ final class Person {
         if (!department.isEmpty() && !department.equals(dep)) return false;
         for (String word : norm(q).split("\\s+")) {
             if (isItDepartmentTerm(word)) {
-                if (!dep.equalsIgnoreCase("IT-отдел")) return false;
+                String departmentName = norm(dep).replaceAll("\\bит\\b", "it");
+                if (!departmentName.matches(".*\\bit\\b.*")) return false;
+                if (word.contains("-") && !departmentName.contains("отдел")) return false;
             } else if (!index.contains(word)) return false;
         }
         return true;
